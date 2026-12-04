@@ -1196,7 +1196,7 @@ ampl = -4
 [State 0, BindToRoot]
 type = BindToRoot
 trigger1 = 1
-pos = 22*Helper(999999),Fvar(16),-320*Helper(999999),Fvar(16)
+pos = 65*Helper(999999),Fvar(16),-320*Helper(999999),Fvar(16)
 
 [State 0, Trans]
 type = Trans

@@ -209,21 +209,21 @@ movetype = A
 physics = N
 
 ;---------------------
-[State 0, Portrait]
-type = Helper
-trigger1 = time = 0
-helpertype = normal
-name = "Portrait"
-ID = 3070
-stateno = 3070
-pos = 160,-120
-postype = Left
-facing = 1
-keyctrl = 0
-ownpal = 1
-size.xscale = 1
-size.yscale = 1
-supermovetime = 999
+;[State 0, Portrait]
+;type = Helper
+;trigger1 = time = 0
+;helpertype = normal
+;name = "Portrait"
+;ID = 3070
+;stateno = 3070
+;pos = 160,-120
+;postype = Left
+;facing = 1
+;keyctrl = 0
+;ownpal = 1
+;size.xscale = 1
+;size.yscale = 1
+;supermovetime = 999
 
 [State 3000, SuperPause]
 type = SuperPause
@@ -1372,21 +1372,21 @@ value = S950,3
 volume = 999
 
 ;---------------------
-[State 0, Portrait]
-type = Helper
-trigger1 = time = 0
-helpertype = normal
-name = "Portrait"
-ID = 3170
-stateno = 3170
-pos = 160,-120
-postype = Left
-facing = 1
-keyctrl = 0
-ownpal = 1
-size.xscale = 1
-size.yscale = 1
-supermovetime = 999
+;[State 0, Portrait]
+;type = Helper
+;trigger1 = time = 0
+;helpertype = normal
+;name = "Portrait"
+;ID = 3170
+;stateno = 3170
+;pos = 160,-120
+;postype = Left
+;facing = 1
+;keyctrl = 0
+;ownpal = 1
+;size.xscale = 1
+;size.yscale = 1
+;supermovetime = 999
 
 [State 0, PlaySnd]
 type = PlaySnd
@@ -2563,6 +2563,64 @@ anim = 3200
 poweradd = -1500
 sprpriority = 2
 
+[State 0, AssertSpecial]
+type = AssertSpecial
+trigger1 = 1
+flag = nomusic
+
+[State 0, Dark Screen - Speed Line] ;;<<<<<<
+type = Explod
+trigger1 = time = 0
+anim = 30811
+ID = 30811
+pos = 160,Floor((1.33*GameHeight/GameWidth)*121)
+postype = back
+facing = -1
+vfacing = 1
+bindtime = 1
+removetime = 200
+scale = .7,.5
+sprpriority = 99999
+ontop = 1
+ownpal = 1
+removeongethit = 1
+trans = add
+supermovetime = 999
+[State 0, Esconder Barra]
+type = RemoveExplod
+trigger1 = animtime = 0
+id = 30811
+ignorehitpause = 1
+
+[State 3000, VarSet]
+type = Varset
+trigger1 = time = 0
+v = 12
+value = -50
+persistent = 1
+ignorehitpause = 1
+[State 3000, VarSet]
+type = Varset
+trigger1 = time = 460
+v = 12
+value = 0
+persistent = 1
+ignorehitpause = 1
+[State 3000, VarAdd]
+type = VarAdd
+trigger1 = time >= 450 && Var(12) < 0
+v = 12
+value = 6
+persistent = 1
+ignorehitpause = 1
+[State 3000, BGColorFX]
+type = BGPalFX
+trigger1 = Time > 0
+time = 1
+add = Var(12),Var(12),Var(12)
+persistent = 1
+ignorehitpause = 1
+
 [State 0, PlaySnd]
 type = PlaySnd
 trigger1 = time = 0
@@ -2655,35 +2713,6 @@ supermovetime = 999
 type = RemoveExplod
 trigger1 = animtime = 0
 id = 30811
-ignorehitpause = 1
-
-[State 3000, VarSet]
-type = Varset
-trigger1 = time = 0
-v = 12
-value = -50
-persistent = 1
-ignorehitpause = 1
-[State 3000, VarSet]
-type = Varset
-trigger1 = time = 460
-v = 12
-value = 0
-persistent = 1
-ignorehitpause = 1
-[State 3000, VarAdd]
-type = VarAdd
-trigger1 = time >= 450 && Var(12) < 0
-v = 12
-value = 6
-persistent = 1
-ignorehitpause = 1
-[State 3000, BGColorFX]
-type = BGPalFX
-trigger1 = Time > 0
-time = 1
-add = Var(12),Var(12),Var(12)
-persistent = 1
 ignorehitpause = 1
 
 ;Super Charge
@@ -2824,6 +2853,54 @@ anim = 3201
 poweradd = -1500
 sprpriority = 2
 
+[State 0, Dark Screen - Speed Line] ;;<<<<<<
+type = Explod
+trigger1 = time = 0
+anim = 30811
+ID = 30811
+pos = 160,Floor((1.33*GameHeight/GameWidth)*121)
+postype = back
+facing = -1
+vfacing = 1
+bindtime = 1
+removetime = 190
+scale = .7,.5
+sprpriority = 99999
+ontop = 1
+ownpal = 1
+removeongethit = 1
+trans = add
+supermovetime = 999
+
+[State 3000, VarSet]
+type = Varset
+trigger1 = time = 0
+v = 12
+value = -50
+persistent = 1
+ignorehitpause = 1
+[State 3000, VarSet]
+type = Varset
+trigger1 = time = 460
+v = 12
+value = 0
+persistent = 1
+ignorehitpause = 1
+[State 3000, VarAdd]
+type = VarAdd
+trigger1 = time >= 450 && Var(12) < 0
+v = 12
+value = 6
+persistent = 1
+ignorehitpause = 1
+[State 3000, BGColorFX]
+type = BGPalFX
+trigger1 = Time > 0
+time = 1
+add = Var(12),Var(12),Var(12)
+persistent = 1
+ignorehitpause = 1
+
 [State 0, AssertSpecial]
 type = AssertSpecial
 trigger1 = 1
@@ -2949,21 +3026,21 @@ value = S5,39
 volume = 50
 
 ;---------------------
-[State 0, Portrait]
-type = Helper
-trigger1 = time = 0
-helpertype = normal
-name = "Portrait"
-ID = 3270
-stateno = 3270
-pos = 160,0
-postype = Left
-facing = 1
-keyctrl = 0
-ownpal = 1
-size.xscale = 1
-size.yscale = 1
-pausemovetime = 999
+;[State 0, Portrait]
+;type = Helper
+;trigger1 = time = 0
+;helpertype = normal
+;name = "Portrait"
+;ID = 3270
+;stateno = 3270
+;pos = 160,0
+;postype = Left
+;facing = 1
+;keyctrl = 0
+;ownpal = 1
+;size.xscale = 1
+;size.yscale = 1
+;pausemovetime = 999
 
 [State 3000, Pause]
 type = Pause
@@ -2972,29 +3049,6 @@ time = 100
 movetime = 100
 ;---------------------
 
-[State 3000, VarSet]
-type = Varset
-trigger1 = time = 0
-v = 12
-value = -100
-
-[State 3000, VarAdd]
-type = VarAdd
-trigger1 = time >= 20 && Var(12) < 0
-v = 12
-value = 6
-
-[State 3000, VarSet]
-type = Varset
-trigger1 = time = 30
-v = 12
-value = 0
-
-[State 3000, BGColorFX]
-type = BGPalFX
-trigger1 = Time > 0
-time = 1
-add = Var(12),Var(12),Var(12)
 
 [State 3000, PlaySnd - Super Charge]
 type = PlaySnd
@@ -3275,7 +3329,7 @@ type = HitDef
 trigger1 = !movecontact
 attr = A, HA
 animtype  = Heavy
-damage    = 150
+damage    = 160
 Hitflag = MAFDE
 guardflag = MA
 pausetime = 2,20
