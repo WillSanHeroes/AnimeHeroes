@@ -3,11 +3,11 @@
 ;===============================================================================
 [Statedef -2]
 
-[State 0, AwakeBarFill]
-type = VarSet
-trigger1 = command = "z"
-var(40) = 980
-ignorehitpause = 1
+;[State 0, AwakeBarFill]
+;type = VarSet
+;trigger1 = command = "z"
+;var(40) = 980
+;ignorehitpause = 1
 ;[State 0, AwakeBarFill]
 ;type = VarSet
 ;trigger1 = command = "x"
