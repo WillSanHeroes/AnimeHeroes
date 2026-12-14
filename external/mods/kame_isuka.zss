@@ -228,7 +228,7 @@ ignorehitpause if teammode=simul && gamemode = "freeforall"{
 	if !ishelper
 	{
 
-		if ((command="w" || command="d")||AIlevel && map(is_enemydx)<-15) && !map(is_turnbutton) {
+		if ((command="down")||AIlevel && map(is_enemydx)<-15) && !map(is_turnbutton) {
 		map(is_turnbutton):=2;
 		}
 

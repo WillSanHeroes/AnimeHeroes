@@ -21,8 +21,11 @@ ffa = {}
 ffa.sd=loadIni('external/mods/def/ffa.def')
 
 main.t_itemname.freeforallcpu= function()
-	remapInput(1, getLastInputController())
-		remapInput(getLastInputController(), 1)
+		local lastCtrl = getLastInputController()
+		if lastCtrl > 0 then
+			remapInput(1, lastCtrl)
+			remapInput(lastCtrl, 1)
+		end
 		--main.lifebar.p1score = true
 		--main.lifebar.p2ailevel = true
 		main.motif.vsscreen = true
@@ -46,7 +49,6 @@ main.t_itemname.freeforallcpu= function()
 		modifyGameOption('Options.Team.PowerShare', 0)
 		hook.run("main.t_itemname")
 		return start.f_selectMode
-
 	end
 	
 	main.t_itemname.freeforall=function()
@@ -74,8 +76,11 @@ main.t_itemname.freeforallcpu= function()
 	
 		main.t_itemname.freeforallwatch=function()
 		setHomeTeam(1)
-		remapInput(1, getLastInputController())
-		remapInput(getLastInputController(), 1)
+		local lastCtrl = getLastInputController()
+		if lastCtrl > 0 then
+			remapInput(1, lastCtrl)
+			remapInput(lastCtrl, 1)
+		end
 		main.cpuSide[1] = true
 		--main.lifebar.p1ailevel = true
 		--main.lifebar.p2ailevel = true
