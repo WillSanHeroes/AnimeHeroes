@@ -6,4 +6,4 @@ tools/sffopt/oxipng/
 tools/sffopt/*.zip
 *.opt.bak
 *.opt.tmp
-save/stats.json
+#save/stats.json
